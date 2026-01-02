@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+
+<hibernate-configuration>
+
+    <session-factory>
+
+        <!-- JDBC Connection -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/mining?useSSL=false&amp;serverTimezone=UTC
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Abhiram@2006</property>
+
+        <!-- Hibernate Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQL8Dialect
+        </property>
+
+        <!-- Hibernate Behavior -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- AUTO CREATE TABLES -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Entity Mappings -->
+        <mapping class="com.mining.entity.MineSite"/>
+        <mapping class="com.mining.entity.Equipment"/>
+        <mapping class="com.mining.entity.Worker"/>
+        <mapping class="com.mining.entity.ShiftLog"/>
+        <mapping class="com.mining.entity.ProductionLog"/>
+        <mapping class="com.mining.entity.EquipmentUsage"/>
+        <mapping class="com.mining.entity.SafetyIncident"/>
+
+    </session-factory>
+
+</hibernate-configuration>
